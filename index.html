@@ -30,7 +30,7 @@
     -webkit-text-size-adjust:100%;
   }
   .container{width:100%;max-width:1040px;margin-inline:auto;padding-inline:18px}
-  button,input{font-family:inherit;font-size:inherit}
+  button,input,textarea{font-family:inherit;font-size:inherit}
 
   /* ---------- Top bar ---------- */
   .topbar{background:#fff;border-bottom:1px solid var(--border)}
@@ -62,53 +62,70 @@
   .progress-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
   .raised{font-size:clamp(26px,6vw,36px);font-weight:800;color:var(--blue-700);line-height:1.2}
   .raised small{font-size:15px;font-weight:600;color:var(--muted)}
-  .goal{color:var(--muted);font-size:15px;text-align:start}
-  .goal b{color:var(--text)}
   .bar{height:16px;background:var(--blue-100);border-radius:999px;overflow:hidden}
   .bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--warm),var(--warm-dark));transition:width 1.4s cubic-bezier(.2,.8,.2,1);position:relative}
   .bar-fill::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 10px,transparent 10px 20px)}
   .progress-meta{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px;color:var(--muted);flex-wrap:wrap}
   .progress-meta strong{color:var(--warm-dark)}
 
+  /* ---------- Mode Tabs ---------- */
+  .mode-tabs{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;
+    background:#fff;padding:8px;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);
+  }
+  .mode-tab{
+    border:0;background:transparent;padding:14px 12px;border-radius:12px;cursor:pointer;
+    font-weight:800;font-size:16px;color:var(--muted);transition:.18s;display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .mode-tab.active{background:var(--blue-700);color:#fff;box-shadow:0 4px 14px rgba(19,78,138,.25)}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+
   /* ---------- Sections ---------- */
-  section.block{padding:44px 0 0}
+  section.block{padding:36px 0 0}
   .section-title{font-size:clamp(21px,4vw,27px);color:var(--blue-900);font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:10px}
   .section-title .num{width:34px;height:34px;border-radius:50%;background:var(--warm);color:#3b2400;display:grid;place-items:center;font-size:17px;flex:none}
   .section-sub{color:var(--muted);margin-bottom:20px;font-size:15px}
 
-  /* ---------- Amount cards ---------- */
+  /* ---------- Amount & In-kind cards ---------- */
   .amounts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-  .amount-card{
+  .inkind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .amount-card,.inkind-card{
     background:#fff;border:2px solid var(--border);border-radius:var(--radius);padding:18px 8px;cursor:pointer;
-    text-align:center;transition:.18s;color:var(--text);min-height:92px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px
+    text-align:center;transition:.18s;color:var(--text);min-height:92px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px
   }
-  .amount-card:hover{border-color:var(--blue-600);transform:translateY(-2px)}
+  .amount-card:hover,.inkind-card:hover{border-color:var(--blue-600);transform:translateY(-2px)}
   .amount-card .val{font-size:26px;font-weight:800;color:var(--blue-700);line-height:1.2}
-  .amount-card .cur{font-size:13px;color:var(--muted)}
+  .amount-card .cur,.inkind-card .cur{font-size:13px;color:var(--muted)}
+  .inkind-card .ico{font-size:28px;line-height:1.2}
+  .inkind-card .val{font-size:16px;font-weight:800;color:var(--blue-900)}
   .amount-card.custom .val{font-size:18px}
-  .amount-card.active{border-color:var(--warm);background:var(--warm-soft);box-shadow:0 6px 18px rgba(244,165,60,.28)}
-  .amount-card.active .val{color:var(--warm-dark)}
+  .amount-card.active,.inkind-card.active{border-color:var(--warm);background:var(--warm-soft);box-shadow:0 6px 18px rgba(244,165,60,.28)}
+  .amount-card.active .val,.inkind-card.active .val{color:var(--warm-dark)}
 
-  /* ---------- Payment ---------- */
+  /* ---------- Payment & Delivery cards ---------- */
   .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .pay-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
   .pay-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
   .pay-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;flex:none}
   .pay-icon.voda{background:#fde8e8}
   .pay-icon.insta{background:#efe6fb}
+  .pay-icon.loc{background:#e3f0fc}
+  .pay-icon.call{background:#e6f7ee}
   .pay-top h3{font-size:18px;color:var(--blue-900);line-height:1.3}
   .pay-top small{color:var(--muted)}
   .pay-number{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--blue-50);border:1px dashed var(--blue-600);border-radius:14px;padding:10px 14px}
   .pay-number code{font-family:"Consolas","Courier New",monospace;font-size:clamp(16px,4.4vw,20px);font-weight:700;color:var(--blue-900);direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
-  .copy-btn{border:0;background:var(--blue-700);color:#fff;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:700;font-size:14px;white-space:nowrap;transition:.15s;min-height:40px}
-  .copy-btn:hover{background:var(--blue-900)}
+  .copy-btn,.map-btn{border:0;background:var(--blue-700);color:#fff;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:700;font-size:14px;white-space:nowrap;transition:.15s;min-height:40px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .copy-btn:hover,.map-btn:hover{background:var(--blue-900)}
   .copy-btn.done{background:var(--green)}
+  .map-btn{width:100%;padding:12px 16px;font-size:15px}
   .note{margin-top:14px;background:var(--warm-soft);border-inline-start:4px solid var(--warm);padding:12px 14px;border-radius:10px;font-size:14px;color:#6b4a0d}
 
   /* ---------- Form ---------- */
   .form-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
   .field{margin-bottom:18px}
-  .field label.lbl{display:block;font-weight:700;margin-bottom:6px;color:var(--blue-900);font-size:15px}
+  .field label.lbl,.field span.lbl{display:block;font-weight:700;margin-bottom:6px;color:var(--blue-900);font-size:15px}
   .input{width:100%;padding:13px 14px;border:2px solid var(--border);border-radius:12px;background:#fff;color:var(--text);transition:.15s;min-height:50px}
   .input:focus{outline:none;border-color:var(--blue-600);box-shadow:0 0 0 4px rgba(26,100,176,.14)}
   .input.invalid{border-color:#d64545}
@@ -124,7 +141,8 @@
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .seg label{cursor:pointer}
   .seg input{position:absolute;opacity:0;pointer-events:none}
-  .seg span{display:flex;align-items:center;justify-content:center;gap:6px;border:2px solid var(--border);border-radius:12px;padding:12px 8px;font-weight:600;transition:.15s;min-height:50px;text-align:center}
+  .seg span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid var(--border);border-radius:12px;padding:12px 8px;font-weight:600;transition:.15s;min-height:54px;text-align:center;line-height:1.4}
+  .seg span small{font-size:12px;font-weight:500;color:var(--muted)}
   .seg input:checked + span{border-color:var(--blue-600);background:var(--blue-100);color:var(--blue-900)}
   .seg input:focus-visible + span{box-shadow:0 0 0 4px rgba(26,100,176,.2)}
   .submit{
@@ -149,6 +167,7 @@
   /* ---------- Responsive ---------- */
   @media (max-width:820px){
     .amounts{grid-template-columns:repeat(3,1fr)}
+    .inkind-grid{grid-template-columns:repeat(2,1fr)}
     .pay-grid{grid-template-columns:1fr}
   }
   @media (max-width:560px){
@@ -156,7 +175,8 @@
     .hero{padding:34px 0 80px}
     .amounts{grid-template-columns:repeat(2,1fr)}
     .amount-card.custom{grid-column:1/-1;min-height:70px}
-    .row2{grid-template-columns:1fr;gap:0}
+    .row2,.seg{grid-template-columns:1fr}
+    .row2{gap:0}
     .form-card{padding:18px}
     .brand small{display:none}
     .progress-card{padding:18px}
@@ -176,14 +196,13 @@
   </div>
 </header>
 
-<!-- ================= HERO ================= -->
 <section class="hero">
   <div class="container">
     <span class="badge">🕯️ نشاط محو الأمية</span>
     <h1>قافلة <span>سند</span></h1>
     <h2 class="hero-sub">سند في الشتاء.. خطوة في الخير وأثر باقي</h2>
     <p class="lead">
-      «قافلة سند» هي قافلة خيرية ينظمها نشاط محو الأمية بجمعية رسالة (فرع مدينة نصر) للوصول للأسر والأهالي الأكثر احتياجاً، وتقديم الدعم والمساندة الإنسانية والمادية والعينية لتخفيف الأعباء عنهم وإدخال الدفء والفرحة على بيوتهم. مساهمتك مهما كانت بسيطة بتصنع فرقاً حقيقياً في حياة أسرة كاملة.
+      «قافلة سند» هي قافلة خيرية ينظمها نشاط محو الأمية بجمعية رسالة (فرع مدينة نصر) للوصول للأسر والأهالي الأكثر احتياجاً، وتقديم الدعم والمساندة الإنسانية والمادية والعينية لتخفيف الأعباء عنهم وإدخال الدفء والفرحة على بيوتهم.
     </p>
   </div>
 </section>
@@ -194,7 +213,7 @@
   <div class="progress-card" aria-label="التقدم نحو الهدف">
     <div class="progress-head">
       <div>
-        <div style="font-size:14px;color:var(--muted)">الهدف المراد تحقيقه</div>
+        <div style="font-size:14px;color:var(--muted)">الهدف المراد تحقيقه (التبرعات النقدية)</div>
         <div class="raised">100,000 <small>جنيه مصري</small></div>
       </div>
     </div>
@@ -203,108 +222,280 @@
     </div>
     <div class="progress-meta">
       <span>تم جمع <strong id="pctText">0%</strong></span>
-      <span>المتبقي <strong id="leftText">0%</strong></span>
+      <span>المتبقي <strong id="leftText">100%</strong></span>
     </div>
   </div>
 
-  <!-- Step 1 : amount -->
-  <section class="block" id="donate">
-    <h2 class="section-title"><span class="num">١</span> اختر قيمة تبرعك</h2>
-    <p class="section-sub">اختر مبلغاً جاهزاً أو حدّد المبلغ الذي يناسبك.</p>
-    <div class="amounts" id="amounts" role="radiogroup" aria-label="قيمة التبرع">
-      <button type="button" class="amount-card" data-amount="50"  role="radio" aria-checked="false"><span class="val">50</span><span class="cur">جنيه</span></button>
-      <button type="button" class="amount-card" data-amount="100" role="radio" aria-checked="false"><span class="val">100</span><span class="cur">جنيه</span></button>
-      <button type="button" class="amount-card" data-amount="200" role="radio" aria-checked="false"><span class="val">200</span><span class="cur">جنيه</span></button>
-      <button type="button" class="amount-card" data-amount="500" role="radio" aria-checked="false"><span class="val">500</span><span class="cur">جنيه</span></button>
-      <button type="button" class="amount-card custom" data-amount="custom" role="radio" aria-checked="false"><span class="val">✍️ مبلغ آخر</span><span class="cur">حسب رغبتك</span></button>
-    </div>
-  </section>
+  <!-- Mode Switcher -->
+  <div class="mode-tabs" id="donate" role="tablist" aria-label="نوع التبرع">
+    <button type="button" class="mode-tab active" data-tab="cashPanel" role="tab" aria-selected="true">💵 تبرع نقدي</button>
+    <button type="button" class="mode-tab" data-tab="inkindPanel" role="tab" aria-selected="false">📦 تبرع عيني</button>
+  </div>
 
-  <!-- Step 2 : payment -->
-  <section class="block" id="pay">
-    <h2 class="section-title"><span class="num">٢</span> حوّل المبلغ</h2>
-    <p class="section-sub">حوّل قيمة التبرع بإحدى الطريقتين، ثم سجّل بياناتك بالأسفل لتأكيد التحويل.</p>
-    <div class="pay-grid">
-      <div class="pay-card">
-        <div class="pay-top">
-          <div class="pay-icon voda">📱</div>
-          <div><h3>فودافون كاش</h3><small>تحويل إلى المحفظة</small></div>
-        </div>
-        <div class="pay-number">
-          <code id="vodaNum"></code>
-          <button type="button" class="copy-btn" data-copy="vodaNum">نسخ</button>
-        </div>
+  <!-- ================= TAB 1: CASH ================= -->
+  <div class="tab-panel active" id="cashPanel" role="tabpanel">
+    <section class="block">
+      <h2 class="section-title"><span class="num">١</span> اختر قيمة تبرعك</h2>
+      <p class="section-sub">اختر مبلغاً جاهزاً أو حدّد المبلغ الذي يناسبك.</p>
+      <div class="amounts" id="amounts" role="radiogroup" aria-label="قيمة التبرع">
+        <button type="button" class="amount-card" data-amount="50"  role="radio" aria-checked="false"><span class="val">50</span><span class="cur">جنيه</span></button>
+        <button type="button" class="amount-card" data-amount="100" role="radio" aria-checked="false"><span class="val">100</span><span class="cur">جنيه</span></button>
+        <button type="button" class="amount-card" data-amount="200" role="radio" aria-checked="false"><span class="val">200</span><span class="cur">جنيه</span></button>
+        <button type="button" class="amount-card" data-amount="500" role="radio" aria-checked="false"><span class="val">500</span><span class="cur">جنيه</span></button>
+        <button type="button" class="amount-card custom" data-amount="custom" role="radio" aria-checked="false"><span class="val">✍️ مبلغ آخر</span><span class="cur">حسب رغبتك</span></button>
       </div>
-      <div class="pay-card">
-        <div class="pay-top">
-          <div class="pay-icon insta">⚡</div>
-          <div><h3>إنستاباي</h3><small>عنوان الدفع / رقم الهاتف</small></div>
-        </div>
-        <div class="pay-number">
-          <code id="instaNum"></code>
-          <button type="button" class="copy-btn" data-copy="instaNum">نسخ</button>
-        </div>
-      </div>
-    </div>
-    <div class="note">💡 احتفظ بلقطة شاشة (Screenshot) من عملية التحويل وأرسلها مع رسالة واتساب في الخطوة التالية.</div>
-  </section>
+    </section>
 
-  <!-- Step 3 : form -->
-  <section class="block" id="confirm">
-    <h2 class="section-title"><span class="num">٣</span> أكّد تبرعك</h2>
-    <p class="section-sub">املأ البيانات وسنجهّز لك رسالة واتساب جاهزة لإرسالها لفريق الجمعية.</p>
-
-    <form class="form-card" id="donationForm" novalidate>
-      <div class="field">
-        <label class="lbl" for="name">الاسم</label>
-        <input class="input" type="text" id="name" name="name" placeholder="اكتب اسمك الكريم" autocomplete="name">
-        <label class="check"><input type="checkbox" id="anon"> أرغب بالتبرع كفاعل خير (إخفاء الاسم)</label>
-        <div class="err" id="nameErr">من فضلك أدخل اسمك أو اختر «فاعل خير».</div>
-      </div>
-
-      <div class="row2">
-        <div class="field">
-          <label class="lbl" for="phone">رقم الهاتف</label>
-          <input class="input" type="tel" id="phone" name="phone" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel" dir="ltr" style="text-align:right">
-          <div class="err" id="phoneErr">أدخل رقم هاتف مصري صحيح (مثال: 01012345678).</div>
-        </div>
-        <div class="field">
-          <label class="lbl" for="amount">مبلغ التبرع</label>
-          <div class="amount-wrap">
-            <input class="input" type="number" id="amount" name="amount" inputmode="numeric" min="1" placeholder="0">
-            <span class="suffix">جنيه</span>
+    <section class="block" id="pay">
+      <h2 class="section-title"><span class="num">٢</span> حوّل المبلغ</h2>
+      <p class="section-sub">حوّل قيمة التبرع بإحدى الطريقتين، ثم سجّل بياناتك بالأسفل لتأكيد التحويل.</p>
+      <div class="pay-grid">
+        <div class="pay-card">
+          <div class="pay-top">
+            <div class="pay-icon voda">📱</div>
+            <div><h3>فودافون كاش</h3><small>تحويل إلى المحفظة</small></div>
           </div>
-          <div class="err" id="amountErr">أدخل مبلغاً صحيحاً أكبر من صفر.</div>
+          <div class="pay-number">
+            <code id="vodaNum"></code>
+            <button type="button" class="copy-btn" data-copy="vodaNum">نسخ</button>
+          </div>
+        </div>
+        <div class="pay-card">
+          <div class="pay-top">
+            <div class="pay-icon insta">⚡</div>
+            <div><h3>إنستاباي</h3><small>عنوان الدفع / رقم الهاتف</small></div>
+          </div>
+          <div class="pay-number">
+            <code id="instaNum"></code>
+            <button type="button" class="copy-btn" data-copy="instaNum">نسخ</button>
+          </div>
         </div>
       </div>
+      <div class="note">💡 احتفظ بلقطة شاشة (Screenshot) من عملية التحويل وأرسلها مع رسالة واتساب في الخطوة التالية.</div>
+    </section>
 
-      <div class="field">
-        <span class="lbl" style="display:block;font-weight:700;margin-bottom:6px;color:var(--blue-900)">نوع المتبرع</span>
-        <div class="seg">
-          <label>
-            <input type="radio" name="donorType" value="داخل الفرع" checked>
-            <span style="flex-direction:column;gap:2px;line-height:1.4">
-              <b>🏠 داخل الفرع</b>
-              <small style="font-size:12px;font-weight:500;color:var(--muted)">متطوع في جمعية رسالة – فرع مدينة نصر</small>
-            </span>
-          </label>
-          <label>
-            <input type="radio" name="donorType" value="خارج الفرع">
-            <span style="flex-direction:column;gap:2px;line-height:1.4">
-              <b>🌍 خارج الفرع</b>
-              <small style="font-size:12px;font-weight:500;color:var(--muted)">داعم من خارج متطوعي فرع مدينة نصر</small>
-            </span>
-          </label>
+    <section class="block" id="confirm">
+      <h2 class="section-title"><span class="num">٣</span> أكّد تبرعك النقدي</h2>
+      <p class="section-sub">املأ البيانات وسنجهّز لك رسالة واتساب جاهزة لإرسالها لفريق الجمعية.</p>
+
+      <form class="form-card" id="donationForm" novalidate>
+        <div class="field">
+          <label class="lbl" for="name">الاسم</label>
+          <input class="input" type="text" id="name" name="name" placeholder="اكتب اسمك الكريم" autocomplete="name">
+          <label class="check"><input type="checkbox" id="anon"> أرغب بالتبرع كفاعل خير (إخفاء الاسم)</label>
+          <div class="err" id="nameErr">من فضلك أدخل اسمك أو اختر «فاعل خير».</div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label class="lbl" for="phone">رقم الهاتف</label>
+            <input class="input" type="tel" id="phone" name="phone" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel" dir="ltr" style="text-align:right">
+            <div class="err" id="phoneErr">أدخل رقم هاتف مصري صحيح (مثال: 01012345678).</div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="amount">مبلغ التبرع</label>
+            <div class="amount-wrap">
+              <input class="input" type="number" id="amount" name="amount" inputmode="numeric" min="1" placeholder="0">
+              <span class="suffix">جنيه</span>
+            </div>
+            <div class="err" id="amountErr">أدخل مبلغاً صحيحاً أكبر من صفر.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="lbl">نوع المتبرع</span>
+          <div class="seg">
+            <label>
+              <input type="radio" name="donorType" value="داخل الفرع" checked>
+              <span>
+                <b>🏠 داخل الفرع</b>
+                <small>متطوع في جمعية رسالة – فرع مدينة نصر</small>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="donorType" value="خارج الفرع">
+              <span>
+                <b>🌍 خارج الفرع</b>
+                <small>داعم من خارج متطوعي فرع مدينة نصر</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="lbl">عرفت قافلة سند منين؟</span>
+          <div class="seg">
+            <label>
+              <input type="radio" name="cashSourceType" value="سوشيال ميديا" checked>
+              <span>
+                <b>📱 سوشيال ميديا</b>
+                <small>فيسبوك / واتساب / إنستجرام</small>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="cashSourceType" value="عن طريق حد">
+              <span>
+                <b>👥 عن طريق حد</b>
+                <small>متطوع أو صديق بلغك بالقافلة</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" id="cashRefField" style="display:none">
+          <label class="lbl" for="cashRefName">عرفتها عن طريق مين؟</label>
+          <input class="input" type="text" id="cashRefName" placeholder="مثال: رانيا تامر، محمد حسام...">
+          <div class="err" id="cashRefErr">من فضلك اكتب اسم الشخص اللي بلغك بالقافلة.</div>
+        </div>
+
+        <button type="submit" class="submit" id="submitBtn">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4C5.7 20 5.3 18 5.3 16 5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.7 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7 3.2 1.3 3.2.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+          إرسال تأكيد التبرع عبر واتساب
+        </button>
+        <p class="hint warn">⚠️ بعد فتح واتساب، من فضلك أرفق صورة (سكرين شوت) التحويل قبل الضغط على إرسال.</p>
+      </form>
+    </section>
+  </div>
+
+  <!-- ================= TAB 2: IN-KIND ================= -->
+  <div class="tab-panel" id="inkindPanel" role="tabpanel">
+    <section class="block">
+      <h2 class="section-title"><span class="num">١</span> اختر نوع التبرع العيني</h2>
+      <p class="section-sub">اضغط على النوع اللي حابب تشارك بيه.</p>
+      <div class="inkind-grid" id="inkindCards">
+        <button type="button" class="inkind-card active" data-kind="ملابس"><span class="ico">👕</span><span class="val">ملابس</span><span class="cur">شتوية / كبار / أطفال</span></button>
+        <button type="button" class="inkind-card" data-kind="مواد غذائية"><span class="ico">🧺</span><span class="val">مواد غذائية</span><span class="cur">كرتونة / سلع أساسية</span></button>
+        <button type="button" class="inkind-card" data-kind="بطاطين"><span class="ico">🛏️</span><span class="val">بطاطين</span><span class="cur">أغطية ودفء</span></button>
+        <button type="button" class="inkind-card" data-kind="أخرى"><span class="ico">🎒</span><span class="val">أدوات / أخرى</span><span class="cur">أدوات مدرسية أو غيرها</span></button>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="section-title"><span class="num">٢</span> طرق التسليم والتواصل</h2>
+      <p class="section-sub">تقدر تسلم التبرع العيني في فرع مدينة نصر مباشرة، أو تتواصل معانا لتنسيق الاستلام مع متطوع قريب منك.</p>
+      <div class="pay-grid">
+        <div class="pay-card">
+          <div class="pay-top">
+            <div class="pay-icon loc">📍</div>
+            <div><h3>فرع مدينة نصر</h3><small>تسليم مباشر في جمعية رسالة</small></div>
+          </div>
+          <a class="map-btn" id="branchMapLink" target="_blank" rel="noopener">🗺️ فتح لوكيشن الفرع على الخريطة</a>
+        </div>
+        <div class="pay-card">
+          <div class="pay-top">
+            <div class="pay-icon call">📞</div>
+            <div><h3>تواصل لتنسيق الاستلام</h3><small>عشان متطوع قريب منك يستلمها</small></div>
+          </div>
+          <div class="pay-number">
+            <code id="coordNum"></code>
+            <button type="button" class="copy-btn" data-copy="coordNum">نسخ</button>
+          </div>
         </div>
       </div>
+    </section>
 
-      <button type="submit" class="submit" id="submitBtn">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.200 3 16 3zm0 23.700c-2 0-3.900-.5-5.600-1.500l-.4-.2-4 1 1.100-3.900-.3-.4C5.700 20 5.300 18 5.300 16 5.300 10.100 10.100 5.300 16 5.300S26.700 10.100 26.700 16 21.900 26.700 16 26.700zm5.900-8c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100c-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.300-.2-.3 0-.5.100-.7l.5-.6c.2-.2.200-.3.300-.5.100-.2.100-.4 0-.5s-.7-1.700-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.400 5.400 4.700 3.200 1.300 3.200.9 3.800.8.600-.1 1.900-.8 2.200-1.500.3-.7.300-1.400.2-1.500-.1-.2-.3-.3-.6-.4z"/></svg>
-        إرسال تأكيد التبرع عبر واتساب
-      </button>
-      <p class="hint warn">⚠️ بعد فتح واتساب، من فضلك أرفق صورة (سكرين شوت) التحويل قبل الضغط على إرسال.</p>
-    </form>
-  </section>
+    <section class="block">
+      <h2 class="section-title"><span class="num">٣</span> سجّل تبرعك العيني</h2>
+      <p class="section-sub">املأ بياناتك وهنتواصل معاك فوراً لتنسيق الاستلام بأسهل طريقة.</p>
+
+      <form class="form-card" id="inkindForm" novalidate>
+        <div class="field">
+          <label class="lbl" for="ikName">الاسم</label>
+          <input class="input" type="text" id="ikName" placeholder="اكتب اسمك الكريم" autocomplete="name">
+          <div class="err" id="ikNameErr">من فضلك أدخل اسمك.</div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label class="lbl" for="ikPhone">رقم الهاتف</label>
+            <input class="input" type="tel" id="ikPhone" inputmode="tel" placeholder="01XXXXXXXXX" dir="ltr" style="text-align:right">
+            <div class="err" id="ikPhoneErr">أدخل رقم هاتف مصري صحيح (مثال: 01012345678).</div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="ikQty">الكمية / الوصف</label>
+            <input class="input" type="text" id="ikQty" placeholder="مثال: شنطتين هدوم، بطانيتين...">
+            <div class="err" id="ikQtyErr">من فضلك اكتب وصف أو كمية التبرع.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="lbl">نوع المتبرع</span>
+          <div class="seg">
+            <label>
+              <input type="radio" name="ikDonorType" value="داخل الفرع" checked>
+              <span>
+                <b>🏠 داخل الفرع</b>
+                <small>متطوع في جمعية رسالة – فرع مدينة نصر</small>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="ikDonorType" value="خارج الفرع">
+              <span>
+                <b>🌍 خارج الفرع</b>
+                <small>داعم من خارج متطوعي فرع مدينة نصر</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="lbl">طريقة التسليم</span>
+          <div class="seg">
+            <label>
+              <input type="radio" name="deliveryType" value="تسليم في فرع مدينة نصر" checked>
+              <span>
+                <b>📍 تسليم في فرع مدينة نصر</b>
+                <small>هسلم التبرع بنفسي في الفرع</small>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="deliveryType" value="تواصل لتنسيق الاستلام">
+              <span>
+                <b>🤝 تواصل لتنسيق الاستلام</b>
+                <small>ننسّق مع متطوع قريب منك أو أنسب حل</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" id="areaField" style="display:none">
+          <label class="lbl" for="ikArea">المنطقة / الحي (اختياري)</label>
+          <input class="input" type="text" id="ikArea" placeholder="مثال: مدينة نصر، شبرا، المعادي...">
+        </div>
+
+        <div class="field">
+          <span class="lbl">عرفت قافلة سند منين؟</span>
+          <div class="seg">
+            <label>
+              <input type="radio" name="ikSourceType" value="سوشيال ميديا" checked>
+              <span>
+                <b>📱 سوشيال ميديا</b>
+                <small>فيسبوك / واتساب / إنستجرام</small>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="ikSourceType" value="عن طريق حد">
+              <span>
+                <b>👥 عن طريق حد</b>
+                <small>متطوع أو صديق بلغك بالقافلة</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" id="ikRefField" style="display:none">
+          <label class="lbl" for="ikRefName">عرفتها عن طريق مين؟</label>
+          <input class="input" type="text" id="ikRefName" placeholder="مثال: رانيا تامر، محمد حسام...">
+          <div class="err" id="ikRefErr">من فضلك اكتب اسم الشخص اللي بلغك بالقافلة.</div>
+        </div>
+
+        <button type="submit" class="submit" id="ikSubmitBtn">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4C5.7 20 5.3 18 5.3 16 5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.7 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7 3.2 1.3 3.2.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+          تأكيد التبرع العيني عبر واتساب
+        </button>
+      </form>
+    </section>
+  </div>
 </main>
 
 <footer>
@@ -316,21 +507,18 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* قيمة مؤقتة تظهر لحين تحميل النسبة الفعلية من الشيت (0 إلى 100) */
 const DEFAULT_PERCENT = 0;
 
-/* =====================================================
-   ⚙️ إعدادات الصفحة
-   ===================================================== */
 const CONFIG = {
-  vodafoneCash: "01515846682",   // رقم فودافون كاش
-  instaPay: "01022730724",       // رقم إنستاباي
-  whatsapp: "201022730724",      // رقم واتساب الجمعية بالصيغة الدولية
+  vodafoneCash: "01515846682",
+  instaPay: "01022730724",
+  coordPhone: "01022730724",
+  branchMapUrl: "https://maps.app.goo.gl/9qkVbPLyLC3Lk7kh6",
+  whatsapp: "201022730724",
   campaign: "قافلة سند - محو الأمية",
   sheetUrl: "https://script.google.com/macros/s/AKfycbx3TH9OQ_oxab1imF3H4Cdp_jQRYj5X-p79cWmrlIN6ODyiwFuv3cfVwLfo1-6qx-jM0w/exec"
 };
 
-/* ---------- Helpers ---------- */
 const $ = s => document.querySelector(s);
 const nf = new Intl.NumberFormat("ar-EG");
 const toEn = s => String(s).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
@@ -341,7 +529,18 @@ function toast(msg){
   clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove("show"), 2200);
 }
 
-/* ---------- Progress (percent only, live from Google Apps Script) ---------- */
+/* ---------- Tabs ---------- */
+document.querySelectorAll(".mode-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".mode-tab").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    document.getElementById(btn.dataset.tab).classList.add("active");
+  });
+});
+
+/* ---------- Progress ---------- */
 function renderProgress(percent, remaining){
   const pct = Math.max(0, Math.min(100, Number(percent) || 0));
   const rem = Math.max(0, Math.min(100, remaining == null || isNaN(Number(remaining)) ? 100 - pct : Number(remaining)));
@@ -355,14 +554,16 @@ async function updateProgress(){
     const res = await fetch(CONFIG.sheetUrl + "?t=" + Date.now(), { method: "GET", cache: "no-store" });
     const data = await res.json();
     if(data && data.percent != null) renderProgress(data.percent, data.remainingPercent);
-  }catch(_){ /* نُبقي على القيمة الحالية عند أي خطأ */ }
+  }catch(_){}
 }
-renderProgress(DEFAULT_PERCENT, 100 - DEFAULT_PERCENT);   // قيمة مؤقتة لحين تحميل البيانات
+renderProgress(DEFAULT_PERCENT, 100 - DEFAULT_PERCENT);
 updateProgress();
 
-/* ---------- Payment numbers + copy ---------- */
+/* ---------- Payment & Delivery links/copy ---------- */
 $("#vodaNum").textContent = CONFIG.vodafoneCash;
 $("#instaNum").textContent = CONFIG.instaPay;
+$("#coordNum").textContent = CONFIG.coordPhone;
+$("#branchMapLink").href = CONFIG.branchMapUrl;
 
 async function copyText(text){
   try{ await navigator.clipboard.writeText(text); return true; }
@@ -386,10 +587,25 @@ document.querySelectorAll(".copy-btn").forEach(btn=>{
   });
 });
 
-/* ---------- Amount cards <-> amount field ---------- */
+/* ---------- Source Toggle ---------- */
+document.querySelectorAll('input[name="cashSourceType"]').forEach(r => {
+  r.addEventListener("change", () => {
+    const show = r.value === "عن طريق حد" && r.checked;
+    $("#cashRefField").style.display = show ? "block" : "none";
+    if(!show){ $("#cashRefName").classList.remove("invalid"); $("#cashRefErr").classList.remove("show"); }
+  });
+});
+document.querySelectorAll('input[name="ikSourceType"]').forEach(r => {
+  r.addEventListener("change", () => {
+    const show = r.value === "عن طريق حد" && r.checked;
+    $("#ikRefField").style.display = show ? "block" : "none";
+    if(!show){ $("#ikRefName").classList.remove("invalid"); $("#ikRefErr").classList.remove("show"); }
+  });
+});
+
+/* ---------- Cash Amount Cards ---------- */
 const cards = [...document.querySelectorAll(".amount-card")];
 const amountInput = $("#amount");
-
 function highlight(val){
   const preset = cards.find(c => c.dataset.amount === String(val));
   cards.forEach(c => {
@@ -413,7 +629,6 @@ amountInput.addEventListener("input", () => {
   highlight(amountInput.value.trim());
 });
 
-/* ---------- Anonymous toggle ---------- */
 const nameInput = $("#name"), anon = $("#anon");
 anon.addEventListener("change", () => {
   nameInput.disabled = anon.checked;
@@ -421,10 +636,11 @@ anon.addEventListener("change", () => {
   else nameInput.placeholder = "اكتب اسمك الكريم";
 });
 
-/* ---------- Submit -> WhatsApp ---------- */
 function flag(input, errEl, bad){
   input.classList.toggle("invalid", bad); errEl.classList.toggle("show", bad); return !bad;
 }
+
+/* ---------- Submit Cash ---------- */
 const submitBtn = $("#submitBtn");
 let isSubmitting = false;
 
@@ -436,48 +652,120 @@ $("#donationForm").addEventListener("submit", e => {
   const phone = toEn($("#phone").value).replace(/[\s\-]/g, "");
   const amount = Number(toEn(amountInput.value));
   const type = document.querySelector('input[name="donorType"]:checked').value;
+  const sourceType = document.querySelector('input[name="cashSourceType"]:checked').value;
+  const refName = $("#cashRefName").value.trim();
 
   const v1 = flag(nameInput, $("#nameErr"), !anon.checked && name.length < 2);
   const v2 = flag($("#phone"), $("#phoneErr"), !/^(?:\+?20|0)?1[0125]\d{8}$/.test(phone));
   const v3 = flag(amountInput, $("#amountErr"), !(amount > 0));
-  if(!(v1 && v2 && v3)){
-    const first = document.querySelector(".invalid"); if(first) first.focus();
+  const v4 = sourceType === "عن طريق حد" ? flag($("#cashRefName"), $("#cashRefErr"), refName.length < 2) : true;
+  if(!(v1 && v2 && v3 && v4)){
+    const first = document.querySelector("#cashPanel .invalid"); if(first) first.focus();
     return;
   }
 
-  // تعطيل الزرار 3 ثواني لمنع التكرار في الشيت
   isSubmitting = true;
   submitBtn.disabled = true;
   setTimeout(()=>{ isSubmitting = false; submitBtn.disabled = false; }, 3000);
 
   const donor = anon.checked ? "فاعل خير" : name;
+  const sourceText = sourceType === "عن طريق حد" ? `عن طريق: ${refName}` : "سوشيال ميديا";
   const msg =
 `السلام عليكم ورحمة الله وبركاته 🌷
-أود تأكيد تبرعي لـ «${CONFIG.campaign}» - جمعية رسالة (فرع مدينة نصر):
+أود تأكيد تبرعي النقدي لـ «${CONFIG.campaign}» - جمعية رسالة (فرع مدينة نصر):
 
 👤 الاسم: ${donor}
 📞 رقم الهاتف: ${phone}
 💰 المبلغ: ${nf.format(amount)} جنيه
 🏷️ نوع المتبرع: ${type}
+📣 المصدر: ${sourceText}
 
 وقد قمت بالتحويل، وسأرفق صورة التحويل مع هذه الرسالة.
 جزاكم الله خيراً.`;
 
-  // إرسال البيانات تلقائياً في الخلفية (دون إظهار أي شيء للمستخدم)
   try{
     fetch(CONFIG.sheetUrl, {
-      method: "POST",
-      mode: "no-cors",
-      keepalive: true,
+      method: "POST", mode: "no-cors", keepalive: true,
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ name: donor, phone: phone, amount: amount, donorType: type })
+      body: JSON.stringify({ donationKind: "cash", name: donor, phone: phone, amount: amount, donorType: type, source: sourceText })
     }).catch(()=>{});
   }catch(_){}
 
-  setTimeout(updateProgress, 3000);   // تحديث شريط التقدم بعد 3 ثواني من الإرسال
+  setTimeout(updateProgress, 3000);
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+});
 
-  const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
-  window.open(url, "_blank", "noopener");
+/* ---------- In-kind Cards & Delivery ---------- */
+let selectedKind = "ملابس";
+document.querySelectorAll(".inkind-card").forEach(c => {
+  c.addEventListener("click", () => {
+    document.querySelectorAll(".inkind-card").forEach(x => x.classList.remove("active"));
+    c.classList.add("active");
+    selectedKind = c.dataset.kind;
+  });
+});
+
+document.querySelectorAll('input[name="deliveryType"]').forEach(r => {
+  r.addEventListener("change", () => {
+    $("#areaField").style.display = r.value === "تواصل لتنسيق الاستلام" && r.checked ? "block" : "none";
+  });
+});
+
+/* ---------- Submit In-kind ---------- */
+const ikSubmitBtn = $("#ikSubmitBtn");
+let isIkSubmitting = false;
+
+$("#inkindForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if(isIkSubmitting) return;
+
+  const name = $("#ikName").value.trim();
+  const phone = toEn($("#ikPhone").value).replace(/[\s\-]/g, "");
+  const qty = $("#ikQty").value.trim();
+  const type = document.querySelector('input[name="ikDonorType"]:checked').value;
+  const delivery = document.querySelector('input[name="deliveryType"]:checked').value;
+  const area = $("#ikArea").value.trim();
+  const sourceType = document.querySelector('input[name="ikSourceType"]:checked').value;
+  const refName = $("#ikRefName").value.trim();
+
+  const v1 = flag($("#ikName"), $("#ikNameErr"), name.length < 2);
+  const v2 = flag($("#ikPhone"), $("#ikPhoneErr"), !/^(?:\+?20|0)?1[0125]\d{8}$/.test(phone));
+  const v3 = flag($("#ikQty"), $("#ikQtyErr"), qty.length < 2);
+  const v4 = sourceType === "عن طريق حد" ? flag($("#ikRefName"), $("#ikRefErr"), refName.length < 2) : true;
+  if(!(v1 && v2 && v3 && v4)){
+    const first = document.querySelector("#inkindPanel .invalid"); if(first) first.focus();
+    return;
+  }
+
+  isIkSubmitting = true;
+  ikSubmitBtn.disabled = true;
+  setTimeout(()=>{ isIkSubmitting = false; ikSubmitBtn.disabled = false; }, 3000);
+
+  const sourceText = sourceType === "عن طريق حد" ? `عن طريق: ${refName}` : "سوشيال ميديا";
+  const details = `${selectedKind} - ${qty}` + (area ? ` (${area})` : "");
+  const msg =
+`السلام عليكم ورحمة الله وبركاته 🌷
+أود المشاركة بتبرع عيني في «${CONFIG.campaign}» - جمعية رسالة (فرع مدينة نصر):
+
+👤 الاسم: ${name}
+📞 رقم الهاتف: ${phone}
+📦 نوع التبرع: ${selectedKind}
+📝 الكمية/الوصف: ${qty}
+🏷️ نوع المتبرع: ${type}
+🚚 طريقة التسليم: ${delivery}${area ? `\n📍 المنطقة: ${area}` : ""}
+📣 المصدر: ${sourceText}
+
+جزاكم الله خيراً.`;
+
+  try{
+    fetch(CONFIG.sheetUrl, {
+      method: "POST", mode: "no-cors", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ donationKind: "inkind", name: name, phone: phone, donorType: type, inKindDetails: details, source: sourceText })
+    }).catch(()=>{});
+  }catch(_){}
+
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
 </script>
 </body>
